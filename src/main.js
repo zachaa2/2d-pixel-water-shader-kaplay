@@ -3,9 +3,39 @@ import kaplay from "kaplay";
 
 const k = kaplay();
 
-k.loadRoot("./"); // A good idea for Itch.io publishing later
-k.loadSprite("bean", "sprites/bean.png");
+const textureOptions = {
+    singular: true,
+    filter: "nearest",
+}
 
-k.add([k.pos(120, 80), k.sprite("bean")]);
+const caustic = await k.loadSprite(
+    "caustic",
+    "/shaders/CausticTexture.png",
+    textureOptions,
+)
 
-k.onMousePress(() => k.addKaboom(k.mousePos()));
+const causticHighlight = await k.loadSprite(
+    "causticHighlight",
+    "/shaders/CausticTextureHighlights.png",
+    textureOptions,
+)
+
+const noise = await k.loadSprite(
+    "noise",
+    "/shaders/water_noise.png",
+    textureOptions,
+)
+
+await k.loadShaderURL("water", null, "/shaders/water.glsl")
+
+const water = k.add([
+    k.pos(0, 0),
+    k.uvquad(k.width(), k.height()),
+    k.shader("water", () => ({
+        u_time: k.time(),
+        u_resolution: k.vec2(k.width(), k.height()),
+        u_caustic: caustic.frames[0].tex,
+        u_causticHighlight: causticHighlight.frames[0].tex,
+        u_noise: noise.frames[0].tex,
+    })),
+])
