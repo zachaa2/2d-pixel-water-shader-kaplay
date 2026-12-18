@@ -8,7 +8,7 @@
 		"zip": "npm run build && cd dist && zip-a-folder \"**/*\" game.zip -q"
 	},
 	"dependencies": {
-		"kaplay": "^3001.0.19"
+		"kaplay": "^4000.0.0-alpha.28"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.12",
