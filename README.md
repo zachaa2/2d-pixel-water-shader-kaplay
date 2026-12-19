@@ -4,6 +4,8 @@ A port of [this godot shader](https://github.com/jess-hammer/2d-pixel-water-shad
 
 This implementation is simplified, and does not include the original shader's shoreline and foam effects.
 
+![demo](water.gif)
+
 # Getting Started
 
 Install the project dependancies:
