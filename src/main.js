@@ -1,5 +1,7 @@
 import kaplay from "kaplay";
 
+import { setupWaterTrail } from "./waterTrail.js";
+
 const k = kaplay();
 
 const textureOptions = {
@@ -79,3 +81,5 @@ k.add([
     k.z(-100),
     "water",
 ]);
+
+await setupWaterTrail(k);
